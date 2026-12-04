@@ -6,13 +6,17 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 3.1.44](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.44/agentport-3.1.44-windows-x64.exe)**
+**[Windows x64 installer 3.1.45](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.45/agentport-3.1.45-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 3.1.44](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.44/agentport-3.1.44-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.44/agentport-3.1.44-macos-arm64.zip)
+**[Apple Silicon Mac preview 3.1.45](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.45/agentport-3.1.45-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.45/agentport-3.1.45-macos-arm64.zip)
 
-[Release notes](release-notes/v3.1.44.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.44/agentport-3.1.44-SHA256SUMS.txt)
+[Release notes](release-notes/v3.1.45.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.45/agentport-3.1.45-SHA256SUMS.txt)
 
-Windows and Apple Silicon downloads both contain AgentPort 3.1.44.
+Windows and Apple Silicon downloads both contain AgentPort 3.1.45.
+
+## Qwen4 Compact with Strata
+
+On supported Windows NVIDIA PCs, **Local → Qwen4 Compact · Strata** preselects Qwen4 Compact at 32K context. Review the approximately 23.4 GB download before installing. AgentPort adds the model to Codex when it is running. Flash Next remains available and existing setups retain their saved selection.
 
 ## Automatic GPT model discovery
 
