@@ -6,13 +6,19 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 3.1.45](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.45/agentport-3.1.45-windows-x64.exe)**
+**[Windows x64 installer 3.1.46](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.46/agentport-3.1.46-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 3.1.45](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.45/agentport-3.1.45-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.45/agentport-3.1.45-macos-arm64.zip)
+**[Apple Silicon Mac preview 3.1.46](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.46/agentport-3.1.46-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.46/agentport-3.1.46-macos-arm64.zip)
 
-[Release notes](release-notes/v3.1.45.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.45/agentport-3.1.45-SHA256SUMS.txt)
+[Release notes](release-notes/v3.1.46.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.46/agentport-3.1.46-SHA256SUMS.txt)
 
-Windows and Apple Silicon downloads both contain AgentPort 3.1.45.
+Windows and Apple Silicon downloads both contain AgentPort 3.1.46.
+
+## Ask Gemini in Codex
+
+Open **Harness → Ask Gemini** to sign in with Google through the official Antigravity CLI and enable Ask Gemini in Codex. In a chat, list the Gemini models available to your account and name the one you want to use for the delegated task.
+
+For direct tool access, approve individual local stdio MCP servers under **Codex MCP tool access**, then name the approved servers in your request. Tool results may be sent to Gemini. Codex can also pass selected results from its other MCP tools as text context.
 
 ## Qwen4 Compact with Strata
 
