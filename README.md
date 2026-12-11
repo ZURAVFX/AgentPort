@@ -6,13 +6,17 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 3.1.46](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.46/agentport-3.1.46-windows-x64.exe)**
+**[Windows x64 installer 3.1.49](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.49/agentport-3.1.49-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 3.1.46](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.46/agentport-3.1.46-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.46/agentport-3.1.46-macos-arm64.zip)
+**[Apple Silicon Mac preview 3.1.49](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.49/agentport-3.1.49-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.49/agentport-3.1.49-macos-arm64.zip)
 
-[Release notes](release-notes/v3.1.46.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.46/agentport-3.1.46-SHA256SUMS.txt)
+[Release notes](release-notes/v3.1.49.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.49/agentport-3.1.49-SHA256SUMS.txt)
 
-Windows and Apple Silicon downloads both contain AgentPort 3.1.46.
+Windows and Apple Silicon downloads both contain AgentPort 3.1.49.
+
+## When Codex disables Send
+
+Finish active tasks and quit Codex. Open **Settings → Codex routing → External models only** in AgentPort. Choose a connected model, reopen Codex and start a new chat. To restore GPT and your previous model, quit Codex and switch the option off. Your ChatGPT sign-in is saved. Your chosen provider’s rates and limits apply. Desktop behaviour varies by Codex version.
 
 ## Ask Gemini in Codex
 
