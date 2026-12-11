@@ -6,17 +6,17 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 3.1.49](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.49/agentport-3.1.49-windows-x64.exe)**
+**[Windows x64 installer 3.1.50](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.50/agentport-3.1.50-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 3.1.49](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.49/agentport-3.1.49-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.49/agentport-3.1.49-macos-arm64.zip)
+**[Apple Silicon Mac preview 3.1.50](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.50/agentport-3.1.50-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.50/agentport-3.1.50-macos-arm64.zip)
 
-[Release notes](release-notes/v3.1.49.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.49/agentport-3.1.49-SHA256SUMS.txt)
+[Release notes](release-notes/v3.1.50.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.50/agentport-3.1.50-SHA256SUMS.txt)
 
-Windows and Apple Silicon downloads both contain AgentPort 3.1.49.
+Windows and Apple Silicon downloads both contain AgentPort 3.1.50.
 
 ## When Codex disables Send
 
-Finish active tasks and quit Codex. Open **Settings → Codex routing → External models only** in AgentPort. Choose a connected model, reopen Codex and start a new chat. To restore GPT and your previous model, quit Codex and switch the option off. Your ChatGPT sign-in is saved. Your chosen provider’s rates and limits apply. Desktop behaviour varies by Codex version.
+Installing the update keeps your existing routing choice. Finish active tasks and quit Codex. Open **Settings → Codex routing → External models only** in AgentPort. Choose a connected model, reopen Codex and start a new chat. To restore GPT and your previous model, quit Codex and switch the option off. Your ChatGPT sign-in is saved. Your chosen provider’s rates and limits apply. Desktop behaviour varies by Codex version.
 
 ## Ask Gemini in Codex
 
