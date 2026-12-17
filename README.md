@@ -6,13 +6,13 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 3.1.50](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.50/agentport-3.1.50-windows-x64.exe)**
+**[Windows x64 installer 3.1.51](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.51/agentport-3.1.51-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 3.1.50](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.50/agentport-3.1.50-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.50/agentport-3.1.50-macos-arm64.zip)
+**[Apple Silicon Mac preview 3.1.51](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.51/agentport-3.1.51-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.51/agentport-3.1.51-macos-arm64.zip)
 
-[Release notes](release-notes/v3.1.50.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.50/agentport-3.1.50-SHA256SUMS.txt)
+[Release notes](release-notes/v3.1.51.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.51/agentport-3.1.51-SHA256SUMS.txt)
 
-Windows and Apple Silicon downloads both contain AgentPort 3.1.50.
+Windows and Apple Silicon downloads both contain AgentPort 3.1.51.
 
 ## When Codex disables Send
 
@@ -23,6 +23,12 @@ Installing the update keeps your existing routing choice. Finish active tasks an
 Open **Harness → Ask Gemini** to sign in with Google through the official Antigravity CLI and enable Ask Gemini in Codex. In a chat, list the Gemini models available to your account and name the one you want to use for the delegated task.
 
 For direct tool access, approve individual local stdio MCP servers under **Codex MCP tool access**, then name the approved servers in your request. Tool results may be sent to Gemini. Codex can also pass selected results from its other MCP tools as text context.
+
+## Qwen4 with Basalt on Windows
+
+Go to **Local → Qwen4 35B A3B · NVIDIA NVFP4 → Set up**. AgentPort installs the matching runtime for supported RTX 40 and 50 series cards with at least 16 GB of VRAM. Review the storage requirements before choosing **Install and enable**. The optional model download is about 48 GB and the local build needs 160 GiB free. The finished pack uses about 42 GiB.
+
+Choose Basalt in the Codex picker for local text generation with a 128K context window. The model loads on the first request and unloads after ten idle minutes. **Disable** removes the picker entry and startup shortcut while keeping the weights.
 
 ## Qwen4 Compact with Strata
 
