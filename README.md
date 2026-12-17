@@ -6,13 +6,19 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 3.1.51](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.51/agentport-3.1.51-windows-x64.exe)**
+**[Windows x64 installer 3.1.52](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.52/agentport-3.1.52-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 3.1.51](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.51/agentport-3.1.51-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.51/agentport-3.1.51-macos-arm64.zip)
+**[Apple Silicon Mac preview 3.1.52](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.52/agentport-3.1.52-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.52/agentport-3.1.52-macos-arm64.zip)
 
-[Release notes](release-notes/v3.1.51.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.51/agentport-3.1.51-SHA256SUMS.txt)
+[Release notes](release-notes/v3.1.52.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.52/agentport-3.1.52-SHA256SUMS.txt)
 
-Windows and Apple Silicon downloads both contain AgentPort 3.1.51.
+Windows and Apple Silicon downloads both contain AgentPort 3.1.52.
+
+## Saved accounts and sign-in
+
+Version 3.1.52 fixes a sign-in issue where a refresh on one account could prevent the browser opening for another. It also checks for completed sign-ins that left chats reporting HTTP 409.
+
+If chats are blocked, choose **Context Manager → Global Codex routing account → Codex app login (default)** and send a new message. You can switch back once the saved account shows **Ready**. Existing per-chat overrides are preserved.
 
 ## When Codex disables Send
 
