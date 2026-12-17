@@ -6,19 +6,25 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 3.1.52](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.52/agentport-3.1.52-windows-x64.exe)**
+**[Windows x64 installer 3.1.53](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.53/agentport-3.1.53-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 3.1.52](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.52/agentport-3.1.52-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.52/agentport-3.1.52-macos-arm64.zip)
+**[Apple Silicon Mac preview 3.1.53](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.53/agentport-3.1.53-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.53/agentport-3.1.53-macos-arm64.zip)
 
-[Release notes](release-notes/v3.1.52.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.52/agentport-3.1.52-SHA256SUMS.txt)
+[Release notes](release-notes/v3.1.53.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.53/agentport-3.1.53-SHA256SUMS.txt)
 
-Windows and Apple Silicon downloads both contain AgentPort 3.1.52.
+Windows and Apple Silicon downloads both contain AgentPort 3.1.53.
+
+## Checking for updates
+
+Open **Settings → Check for updates** to see your installed version, check for a new release or retry a failed download. Refresh also checks for updates. When a verified installer is ready, choose **Install update**. If your version has no check button, use the download links above.
 
 ## Saved accounts and sign-in
 
-Version 3.1.52 fixes a sign-in issue where a refresh on one account could prevent the browser opening for another. It also checks for completed sign-ins that left chats reporting HTTP 409.
+Version 3.1.52 fixed a sign-in issue where a refresh on one account could prevent the browser opening for another. It also checks for completed sign-ins that left chats reporting HTTP 409.
 
 If chats are blocked, choose **Context Manager → Global Codex routing account → Codex app login (default)** and send a new message. You can switch back once the saved account shows **Ready**. Existing per-chat overrides are preserved.
+
+If an interrupted sign-in leaves a row locked, restart Windows and refresh AgentPort. To discard only an inactive interrupted entry, choose **Forget stuck entry**. This keeps the original profile files. If the same account is already listed, sign in on its existing row.
 
 ## When Codex disables Send
 
