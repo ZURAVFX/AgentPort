@@ -6,17 +6,17 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 3.1.55](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.55/agentport-3.1.55-windows-x64.exe)**
+**[Windows x64 installer 4.0.0](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/agentport-4.0.0-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 3.1.55](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.55/agentport-3.1.55-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.55/agentport-3.1.55-macos-arm64.zip)
+**[Apple Silicon Mac preview 4.0.0](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/agentport-4.0.0-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/agentport-4.0.0-macos-arm64.zip)
 
-[Release notes](release-notes/v3.1.55.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.55/agentport-3.1.55-SHA256SUMS.txt)
+[Release notes](release-notes/v4.0.0.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/agentport-4.0.0-SHA256SUMS.txt)
 
-Windows and Apple Silicon downloads both contain AgentPort 3.1.55.
+Windows and Apple Silicon downloads both contain AgentPort 4.0.0.
 
 ## Using the new Control Centre
 
-- **Overview** shows the latest measured output speed, Codex account allowances and reported provider balances. If you have the Antigravity CLI, Overview also shows reported weekly and five-hour limits and reset times by model group. Switch changes the default for subsequent turns. Per-chat overrides stay in place.
+- **Overview** shows the latest measured output speed, Codex account allowances, reported plan credits, reset countdowns and provider balances. Hover over a countdown for the reset time in your time zone. If you have the Antigravity CLI, Overview also shows reported weekly and five-hour limits and reset times by model group. Switch changes the default for subsequent turns. Per-chat overrides stay in place.
 - **API models** searches across connected providers. Switch on the routes you want to see in Codex, then fully quit and reopen Codex.
 - **Local models** on Windows groups variants by family. Choose **Add model** for Beelama GGUF imports, Basalt setup or Strata packs. Basalt distinguishes NVIDIA standard from an installed Unbound v1.4 pack. Its two checkpoints share one server and load on demand.
 - **Context** adjusts the window for each supported GPT model. Select a preset, or expand a model for precise limits and the reset option. Reopen Codex and start a new chat after saving.
@@ -24,7 +24,7 @@ Windows and Apple Silicon downloads both contain AgentPort 3.1.55.
 
 ## Checking for updates
 
-AgentPort checks for new releases on launch and periodically while open. Choose **Settings → Updates & repair → Check for updates** to check manually. After verification, choose **Install update**. The installer waits for active work to finish. On previous releases use **Settings → Check for updates** or the downloads above.
+AgentPort checks for new releases on launch and periodically while open. Choose **Settings → Updates & repair → Check for updates** to check manually. After verification, choose **Install update**. The installer waits for active work to finish. Versions 3.1.25 and later can discover the new installers automatically. If you use 3.1.24 or earlier, use the installer links above. Finish active work before installing.
 
 ## Accounts and providers
 
@@ -36,7 +36,11 @@ Classic retains Context Manager for per-chat routing, Add Codex account and reco
 
 In Classic, **Harness → Ask Gemini** lets you enable delegated requests with the Antigravity CLI. Review access before sharing tools with Gemini. If Codex disables Send at your allowance limit, finish pending work and quit Codex before changing **Settings → Codex routing → External models only** in Classic. Provider fees and limits apply.
 
-Hover or focus a removable entry in Settings → Routing & integrations, API models or Local models to reveal ×. Removing an account deletes its isolated login profile. Removing an imported model keeps the files on disk.
+Hover or focus a removable entry in Settings → Routing & integrations, API models or Local models to reveal ×. Removing an account deletes its isolated login profile. Removing an imported model keeps the files on disk. The Custom community endpoint can be removed separately without disconnecting local runtimes. Reopen AgentPort after changing endpoint availability.
+
+## Google sign-in
+
+The Antigravity CLI supplies the limits shown in Overview. Google Antigravity OAuth under API models is a separate connection and requires your own Google desktop OAuth client. Use **Open browser** to reopen the setup page or **Cancel sign-in** to leave it.
 
 ## Local runtimes on Windows
 
