@@ -126,16 +126,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
   <div class="shell">
 
     <section class="intro">
-      <p class="kicker">AgentPort 3.1.53 · Windows and Apple Silicon</p>
+      <p class="kicker">AgentPort 3.1.55 · Windows and Apple Silicon</p>
       <h1>Use your chosen models in Codex.</h1>
       <p class="lede">Manage multiple Codex accounts, connect selected API providers including OpenRouter and NVIDIA NIM, and run supported local GGUF models from one desktop control centre.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.53/agentport-3.1.53-windows-x64.exe">Download Windows installer</a>
-        <a class="btn" href="https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.53/agentport-3.1.53-macos-arm64.dmg">Download Mac preview</a>
+        <a class="btn btn--primary" href="https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.55/agentport-3.1.55-windows-x64.exe">Download Windows installer</a>
+        <a class="btn" href="https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.55/agentport-3.1.55-macos-arm64.dmg">Download Mac preview</a>
         <a class="btn" href="https://zuravfx.com/products/agentport/">AgentPort on Zura</a>
       </div>
       <figure class="media mask-frame" data-reveal>
-        <img src="./agentport-control-center.png" alt="AgentPort Control Center showing router health and recent model usage">
+        <img src="./agentport-control-center.png" alt="AgentPort Overview with illustrative account allowances and output speeds">
         <span class="mask-point mask-point--tl"></span>
         <span class="mask-point mask-point--tr"></span>
         <span class="mask-point mask-point--bl"></span>
@@ -165,32 +165,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 
     <section class="band" id="codex-accounts">
       <h2>Your accounts. Your existing chats.</h2>
-      <p class="lede">3.1.43 keeps native GPT models refreshed automatically at service start and every five minutes, including when the desktop app and CLI update separately. New models need no manual catalogue update. If a new model is missing from a running Codex picker, fully quit and reopen Codex, then start a new chat. Dashboard speed comparisons and narrow page layouts remain improved. It includes clearer controls, readable text and consistent model states. Local puts native NInfer GSQ3 and Flash Next with Strata alongside your installed models, with Start and Stop &amp; unload. Existing GSQ3 files in WSL are detected; fresh installations still need the native runtime and model. In Context Manager, choose Max to use the full supported window for a GPT model. For GPT-6.2 Astra and Sol, Max sets an 872,000-token window and starts compaction at 745,560 tokens. Claude Haiku has been removed.</p>
+      <p class="lede">Open Overview to compare allowances, check model speeds and switch accounts. To use the previous interface, choose Settings → Appearance → Use classic layout.</p>
       <ol class="steps" data-reveal>
-        <li><div><span class="t">Add an account</span><p class="d">Open Context Manager and choose Add Codex account in the top card. An account name is optional.</p></div></li>
+        <li><div><span class="t">Add an account</span><p class="d">Choose Settings → Routing &amp; integrations → Add account. In Classic, open Context Manager and choose Add Codex account.</p></div></li>
         <li><div><span class="t">Finish sign-in</span><p class="d">Complete sign-in in your browser. Repeat for each subscription you use.</p></div></li>
-        <li><div><span class="t">Choose your subscription</span><p class="d">AgentPort 3.1.43 offers Use this subscription at the top of Context Manager. For a per-chat override, choose an account in Context Manager and press Apply. Running replies keep their original account.</p></div></li>
+        <li><div><span class="t">Choose your subscription</span><p class="d">Choose Switch in Overview. Your next turn uses that account unless the chat has an override. Manage individual overrides in Classic under Context Manager.</p></div></li>
       </ol>
-      <p class="note">The selected account must support the model. Live cross-account acceptance of account-scoped reasoning and uploaded files remains unverified. <a href="https://github.com/ZURAVFX/AgentPort/releases/tag/v3.1.53">Read the release notes and compatibility details.</a></p>
+      <p class="note">The selected account must support the model. Live cross-account acceptance of account-scoped reasoning and uploaded files remains unverified. <a href="https://github.com/ZURAVFX/AgentPort/releases/tag/v3.1.55">Read the release notes and compatibility details.</a></p>
     </section>
     <section class="band" id="install">
       <h2>Install AgentPort.</h2>
       <p class="lede">Choose the Windows installer or Apple Silicon Mac preview. The Mac preview supports Codex and API providers, including OpenCode, with no Homebrew setup required.</p>
-      <p class="note"><strong>Already using AgentPort?</strong> Open Settings and choose Check for updates. If you have an older version without the button, use the installer below.</p>
-      <p class="note"><strong>Saved account sign-in.</strong> Restart Windows and refresh AgentPort to recover an interrupted sign-in. If chats show HTTP 409, open Context Manager, select Codex app login (default) under Global Codex routing account and send a new message.</p>
-      <p class="note">If your ChatGPT limit disables Send, quit Codex, choose <strong>Settings → Codex routing → External models only</strong> in AgentPort, then reopen Codex and start a new chat. Switch it off to restore GPT. Provider prices and limits apply.</p>
-      <p class="note">Ask Gemini lets you sign in with Google through the official Antigravity CLI and delegate a question to a Gemini model from a Codex chat. Approve specific local MCP servers in AgentPort to share their tools with a delegated task.</p>
-      <p class="note"><strong>Basalt on Windows.</strong> Open Local and choose Qwen4 35B A3B · NVIDIA NVFP4 to set up Basalt on a supported RTX 40 or 50 series card with at least 16 GB of VRAM. The optional model download is about 48 GB. Allow 160 GiB free for the initial build.</p>
-      <p class="note">Qwen4 Compact is the recommended Strata model on supported Windows NVIDIA PCs. Open Local and choose Qwen4 Compact · Strata to review the download and start at 32K context. Flash Next is available in the same setup.</p>
+      <p class="note"><strong>Already using AgentPort?</strong> Open Settings → Updates &amp; repair and choose Check for updates. If you have an older version without the button, use the installer below.</p>
+      <p class="note"><strong>Saved account sign-in.</strong> Restart Windows and refresh AgentPort to recover an interrupted sign-in. If chats show HTTP 409, open Overview and switch to Codex app login and send a new message.</p>
+      <p class="note">If your ChatGPT limit disables Send, quit Codex, switch to the classic layout and choose <strong>Settings → Codex routing → External models only</strong> in AgentPort, then reopen Codex and start a new chat. Switch it off to restore GPT. Provider prices and limits apply.</p>
+      <p class="note">In Classic, Ask Gemini lets you sign in with Google through the official Antigravity CLI and delegate a question to a Gemini model from a Codex chat. Approve specific local MCP servers in AgentPort to share their tools with a delegated task.</p>
+      <p class="note"><strong>Basalt on Windows.</strong> Open Local models → Add model → Basalt to set up Basalt on a supported RTX 40 or 50 series card with at least 16 GB of VRAM. The optional model download is about 48 GB. Allow 160 GiB free for the initial build.</p>
+      <p class="note">Qwen4 Compact is the recommended Strata model on supported Windows NVIDIA PCs. Open Local models → Add model → Strata to review the download and start at 32K context. Flash Next is available in the same setup.</p>
       <ol class="steps" data-reveal>
         <li><div><span class="t">Download the installer</span><p class="d">On Windows, run the .exe. On an Apple Silicon Mac, open the DMG and drag AgentPort into Applications.</p></div></li>
         <li><div><span class="t">Open the Control Center</span><p class="d">Follow the Codex setup in AgentPort and connect only the providers you intend to use.</p></div></li>
         <li><div><span class="t">Refresh Codex</span><p class="d">After adding or changing models, restart Codex so the model picker reloads.</p></div></li>
       </ol>
       <div class="actions">
-        <a class="btn btn--primary" href="https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.53/agentport-3.1.53-windows-x64.exe">Download Windows installer</a>
+        <a class="btn btn--primary" href="https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.55/agentport-3.1.55-windows-x64.exe">Download Windows installer</a>
         <a class="btn" href="https://github.com/ZURAVFX/AgentPort/issues/new/choose">Compatibility / bugs</a>
-        <a class="btn" href="https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.53/agentport-3.1.53-macos-arm64.dmg">Download Mac preview</a>
+        <a class="btn" href="https://github.com/ZURAVFX/AgentPort/releases/download/v3.1.55/agentport-3.1.55-macos-arm64.dmg">Download Mac preview</a>
       </div>
       <div class="note">
         <b>Mac preview installation.</b>
