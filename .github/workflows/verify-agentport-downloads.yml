@@ -18,11 +18,11 @@ jobs:
         shell: python
         run: |
           import hashlib, time, urllib.request
-          base = 'https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/'
+          base = 'https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.1/'
           assets = [
-              ('agentport-4.0.0-windows-x64.exe', 145570391, '03ce8aa0e66c6d428c7f0166812beff6cf431ff6a1cec9b63aa568283f072560'),
-              ('agentport-4.0.0-macos-arm64.dmg', 197411379, '98fbe840f8ca98c83eed2368b08f9e1c3a0d4865de532f36c1e23e9d1988d55a'),
-              ('agentport-4.0.0-macos-arm64.zip', 201641544, '017d1256e750ef98863236d1bb701a9aab93d7ced88a9f88bba7d7a68c7dfd56'),
+              ('agentport-4.0.1-windows-x64.exe', 145572911, '3e743a8f5c8709714b097571008ff9288ba1ada4f98f360aaea66157987df908'),
+              ('agentport-4.0.1-macos-arm64.dmg', 271853374, 'c966f4f4e2e90841d4beb1988dacddc8ba52e6f3848d97a13c05a5edcd316702'),
+              ('agentport-4.0.1-macos-arm64.zip', 201731098, '43a8940ac4979666e07d2947c96197b12ad50f230414df1ce87b081c78a9fbde'),
           ]
           headers = {'User-Agent': 'AgentPort-public-download-verifier'}
           for name, expected_size, expected_hash in assets:
@@ -31,22 +31,22 @@ jobs:
                   assert response.status == 200
                   assert int(response.headers['Content-Length']) == expected_size
               print('Anonymous installer link passed:', name, expected_size)
-          with urllib.request.urlopen(urllib.request.Request(base + 'agentport-4.0.0-SHA256SUMS.txt', headers=headers), timeout=30) as response:
+          with urllib.request.urlopen(urllib.request.Request(base + 'agentport-4.0.1-SHA256SUMS.txt', headers=headers), timeout=30) as response:
               checksums = response.read(4096).decode()
           parsed = dict((parts[1], parts[0]) for parts in (line.split() for line in checksums.splitlines() if line.strip()))
           assert parsed == {name: digest for name, size, digest in assets}
           print('Public SHA-256 file matches all three verified installers.')
           page_url = 'https://zuravfx.github.io/AgentPort/'
           for attempt in range(18):
-              with urllib.request.urlopen(urllib.request.Request(page_url + '?release-check=4.0.0', headers=headers), timeout=30) as response:
+              with urllib.request.urlopen(urllib.request.Request(page_url + '?release-check=4.0.1', headers=headers), timeout=30) as response:
                   assert response.status == 200
                   page = response.read(262144).decode()
-              if 'AgentPort 4.0.0' in page and 'Ask Gemini' in page and 'External models only' in page and 'Basalt' in page and 'HTTP 409' in page and 'Check for updates' in page:
+              if 'AgentPort 4.0.1' in page and 'Ask Gemini' in page and 'External models only' in page and 'Basalt' in page and 'HTTP 409' in page and 'Check for updates' in page:
                   break
               if attempt == 17:
                   raise AssertionError('The public download page has not deployed the release update.')
               time.sleep(10)
-          for name in ['agentport-4.0.0-windows-x64.exe', 'agentport-4.0.0-macos-arm64.dmg']:
+          for name in ['agentport-4.0.1-windows-x64.exe', 'agentport-4.0.1-macos-arm64.dmg']:
               assert base + name in page
           assert 'agentport-3.1.20-windows-x64.exe' not in page
           assert 'agentport-3.1.22-macos-arm64.dmg' not in page

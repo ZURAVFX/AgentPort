@@ -6,13 +6,13 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 4.0.0](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/agentport-4.0.0-windows-x64.exe)**
+**[Windows x64 installer 4.0.1](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.1/agentport-4.0.1-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 4.0.0](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/agentport-4.0.0-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/agentport-4.0.0-macos-arm64.zip)
+**[Apple Silicon Mac preview 4.0.1](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.1/agentport-4.0.1-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.1/agentport-4.0.1-macos-arm64.zip)
 
-[Release notes](release-notes/v4.0.0.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/agentport-4.0.0-SHA256SUMS.txt)
+[Release notes](release-notes/v4.0.1.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.1/agentport-4.0.1-SHA256SUMS.txt)
 
-Windows and Apple Silicon downloads both contain AgentPort 4.0.0.
+To rename a saved account, open **Settings → Routing & integrations** and choose the pencil next to its name. If a sign-in was interrupted, choose **Forget** to clear the inactive entry. AgentPort keeps its files and checks for linked chats first.
 
 ## Using the new Control Centre
 
