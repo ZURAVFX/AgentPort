@@ -4,7 +4,7 @@ on:
     branches: [build/agentport-4.0.1-mac]
     paths: [.github/workflows/mac401.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   package:
     runs-on: macos-15
