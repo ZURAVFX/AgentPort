@@ -1,0 +1,62 @@
+name: AgentPort 4.0.2 Apple silicon package verification
+on:
+  push:
+    branches: [build/agentport-4.0.2-mac]
+    paths: [.github/workflows/mac402.yml]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Fetch verified distribution components
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          gh api repos/ZURAVFX/AgentPort/releases/assets/905711689 -H 'Accept: application/octet-stream' > patch.zip
+          echo '1bb0d08938930bbbbc33c89b5a5438f35fae2797cc544b5f115634fa14394468  patch.zip' | shasum -a 256 -c -
+          curl --retry 3 -fLsS https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.0/agentport-4.0.0-macos-arm64.zip -o base.zip
+          echo '017d1256e750ef98863236d1bb701a9aab93d7ced88a9f88bba7d7a68c7dfd56  base.zip' | shasum -a 256 -c -
+      - name: Assemble and sign Apple silicon app
+        run: |
+          set -euo pipefail
+          ditto -x -k base.zip .
+          codesign --verify --deep --strict AgentPort.app
+          unzip -oq patch.zip -d AgentPort.app/Contents/Resources
+          cd AgentPort.app/Contents
+          for p in Info.plist Frameworks/AgentPort*app/Contents/Info.plist; do
+            plutil -replace CFBundleShortVersionString -string 4.0.2 "$p"
+            plutil -replace CFBundleVersion -string 4.0.2 "$p"
+          done
+          /usr/libexec/PlistBuddy -c "Set :ElectronAsarIntegrity:Resources/app.asar:hash 8e8309aeefe1e598479af1f409c962b00585c2b6958669450b1e1d0f7f9d8880" Info.plist
+          for helper in Frameworks/AgentPort*app; do
+            codesign --force --sign - --preserve-metadata=entitlements,flags "$helper"
+          done
+          cd ../..
+          codesign --force --sign - --preserve-metadata=entitlements,flags AgentPort.app
+          codesign --verify --deep --strict --verbose=2 AgentPort.app
+      - name: Test packaged runtime, switching, upgrades and login
+        run: |
+          set -euo pipefail
+          app="$PWD/AgentPort.app"
+          cd "$app/Contents/Resources/bundled/agentport"
+          node scripts/smoke-packaged-macos.mjs "$app"
+          node scripts/smoke-packaged-desktop-login.mjs "$app"
+      - name: Create and validate DMG and ZIP
+        run: |
+          set -euo pipefail
+          mkdir out disk
+          mv AgentPort.app disk/
+          ln -s /Applications disk/Applications
+          ditto -c -k --sequesterRsrc --keepParent disk/AgentPort.app out/agentport-4.0.2-macos-arm64.zip
+          hdiutil create -volname 'AgentPort 4.0.2' -srcfolder disk -format UDZO -o out/agentport-4.0.2-macos-arm64.dmg
+          hdiutil verify out/*.dmg
+          cd out && shasum -a 256 *.dmg *.zip > SHA256SUMS-macos-arm64.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-mac-402
+          path: out/
+          compression-level: 0
