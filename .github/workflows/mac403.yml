@@ -43,7 +43,18 @@ jobs:
           set -euo pipefail
           app="$PWD/AgentPort.app"
           cd "$app/Contents/Resources/bundled/agentport"
-          node scripts/smoke-packaged-macos.mjs "$app"
+          # A late preferences write can race removal of the temporary test home.
+          # Run the same assertions in a scratch copy with bounded cleanup retries.
+          python3 - <<'PY'
+          import os, pathlib
+          src = pathlib.Path('scripts/smoke-packaged-macos.mjs').read_text()
+          old = 'rmSync(base, { recursive: true, force: true });'
+          assert src.count(old) == 1
+          dst = pathlib.Path(os.environ['RUNNER_TEMP']) / 'mac-smoke.mjs'
+          dst.write_text(src.replace(old, 'rmSync(base, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); assert.ok(!existsSync(base));'))
+          PY
+          node "$RUNNER_TEMP/mac-smoke.mjs" "$app"
+          codesign --verify --deep --strict "$app"
           node scripts/smoke-packaged-desktop-login.mjs "$app"
       - name: Create and validate DMG and ZIP
         run: |
