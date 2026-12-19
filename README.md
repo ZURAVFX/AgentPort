@@ -6,11 +6,11 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 4.0.1](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.1/agentport-4.0.1-windows-x64.exe)**
+**[Windows x64 installer 4.0.2](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.2/agentport-4.0.2-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 4.0.1](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.1/agentport-4.0.1-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.1/agentport-4.0.1-macos-arm64.zip)
+**[Apple Silicon Mac preview 4.0.2](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.2/agentport-4.0.2-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.2/agentport-4.0.2-macos-arm64.zip)
 
-[Release notes](release-notes/v4.0.1.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.1/agentport-4.0.1-SHA256SUMS.txt)
+[Release notes](release-notes/v4.0.2.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.2/agentport-4.0.2-SHA256SUMS.txt)
 
 To rename a saved account, open **Settings → Routing & integrations** and choose the pencil next to its name. If a sign-in was interrupted, choose **Forget** to clear the inactive entry. AgentPort keeps its files and checks for linked chats first.
 
@@ -20,7 +20,7 @@ To rename a saved account, open **Settings → Routing & integrations** and choo
 - **API models** searches across connected providers. Switch on the routes you want to see in Codex, then fully quit and reopen Codex.
 - **Local models** on Windows groups variants by family. Choose **Add model** for Beelama GGUF imports, Basalt setup or Strata packs. Basalt distinguishes NVIDIA standard from an installed Unbound v1.4 pack. Its two checkpoints share one server and load on demand.
 - **Context** adjusts the window for each supported GPT model. Select a preset, or expand a model for precise limits and the reset option. Reopen Codex and start a new chat after saving.
-- **Settings** includes startup, appearance, routing, updates and repair. For the previous interface choose **Appearance → Use classic layout**. Switch back from Appearance in Classic.
+- **Settings** includes startup, appearance, routing, updates and repair.
 
 ## Checking for updates
 
@@ -32,9 +32,7 @@ AgentPort checks for new releases on launch and periodically while open. Choose 
 2. Finish signing in through your browser. Repeat for each subscription.
 3. Open **Overview** and choose **Switch** beside the account to use. The active turn keeps its original account. If you see HTTP 409 when using a saved account, switch to **Codex app login** and try a new turn.
 
-Classic retains Context Manager for per-chat routing, Add Codex account and recovering interrupted sign-ins. The selected account needs access to the model. Cross-account acceptance of account-specific chat history and uploads is unverified.
-
-In Classic, **Harness → Ask Gemini** lets you enable delegated requests with the Antigravity CLI. Review access before sharing tools with Gemini. If Codex disables Send at your allowance limit, finish pending work and quit Codex before changing **Settings → Codex routing → External models only** in Classic. Provider fees and limits apply.
+The selected account needs access to the model. Cross-account acceptance of account-specific chat history and uploads is unverified.
 
 Hover or focus a removable entry in Settings → Routing & integrations, API models or Local models to reveal ×. Removing an account deletes its isolated login profile. Removing an imported model keeps the files on disk. The Custom community endpoint can be removed separately without disconnecting local runtimes. Reopen AgentPort after changing endpoint availability.
 
