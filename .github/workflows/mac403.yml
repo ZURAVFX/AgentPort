@@ -51,7 +51,23 @@ jobs:
           old = 'rmSync(base, { recursive: true, force: true });'
           assert src.count(old) == 1
           dst = pathlib.Path(os.environ['RUNNER_TEMP']) / 'mac-smoke.mjs'
-          dst.write_text(src.replace(old, 'rmSync(base, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); assert.ok(!existsSync(base));'))
+          # Re-scan the tree on each retry. Retrying just rmdir misses newly written files.
+          cleanup = """
+            const { readdirSync } = await import("node:fs");
+            for (let n=0;n<6;n++){
+              await new Promise(resolve=>setTimeout(resolve,1500));
+              try {
+                rmSync(base, {recursive:true,force:true});
+                await new Promise(resolve=>setTimeout(resolve,1500));
+                if(!existsSync(base))break;
+              } catch(e) {
+                if(e.code!=="ENOTEMPTY")throw e;
+              }
+              if(existsSync(base))console.log("Test home pending cleanup",readdirSync(base,{recursive:true}).slice(0,12));
+            }
+            assert.ok(!existsSync(base),"Temporary home still present after desktop exit");
+          """
+          dst.write_text(src.replace(old,cleanup))
           PY
           node "$RUNNER_TEMP/mac-smoke.mjs" "$app"
           codesign --verify --deep --strict "$app"
