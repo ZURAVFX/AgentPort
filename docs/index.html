@@ -126,16 +126,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
   <div class="shell">
 
     <section class="intro">
-      <p class="kicker">AgentPort 4.0.2 · Windows and Apple Silicon</p>
+      <p class="kicker">AgentPort 4.0.3 · Windows and Apple Silicon</p>
       <h1>Use your chosen models in Codex.</h1>
-      <p class="lede">Manage multiple Codex accounts, connect selected API providers including OpenRouter and NVIDIA NIM, and run supported local GGUF models from one desktop control centre.</p>
+      <p class="lede">Switch Codex accounts, choose cloud models and manage local models on Windows. Set a context window for each model or use one click to maximise a whole provider.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.2/agentport-4.0.2-windows-x64.exe">Download Windows installer</a>
-        <a class="btn" href="https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.2/agentport-4.0.2-macos-arm64.dmg">Download Mac preview</a>
+        <a class="btn btn--primary" href="https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.3/agentport-4.0.3-windows-x64.exe">Download Windows installer</a>
+        <a class="btn" href="https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.3/agentport-4.0.3-macos-arm64.dmg">Download Mac preview</a>
         <a class="btn" href="https://zuravfx.com/products/agentport/">AgentPort on Zura</a>
       </div>
       <figure class="media mask-frame" data-reveal>
-        <img src="./agentport-control-center.png" alt="AgentPort Overview with illustrative account allowances and output speeds">
+        <img src="./agentport-control-center.png" alt="AgentPort Overview with illustrative account allowances and provider balances">
         <span class="mask-point mask-point--tl"></span>
         <span class="mask-point mask-point--tr"></span>
         <span class="mask-point mask-point--bl"></span>
@@ -147,9 +147,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
       <h2>A clear route from model choice to Codex.</h2>
       <p class="lede">Keep model setup understandable, whether you use a hosted provider or run a model on your own hardware.</p>
       <ul class="rows" data-reveal>
-        <li><span class="n">01</span><span class="t">Add the providers you choose</span><span class="d">Connect selected external models to Codex while keeping native GPT requests on Codex’s own route.</span></li>
-        <li><span class="n">02</span><span class="t">Manage local models on Windows</span><span class="d">Install and control supported GGUF models on Windows. The Apple Silicon preview focuses on Codex and API providers.</span></li>
-        <li><span class="n">03</span><span class="t">See what is happening</span><span class="d">Review provider connections, model availability, router health and recent usage in one desktop app.</span></li>
+        <li><span class="n">01</span><span class="t">Add the providers you choose</span><span class="d">Open Cloud models to connect a provider. If you use the Antigravity CLI, choose Load models to see which Gemini and Claude models your subscription offers.</span></li>
+        <li><span class="n">02</span><span class="t">Manage local models on Windows</span><span class="d">Import selected models from Ollama, LM Studio, Bionic or Unsloth Studio. Remove a model group from AgentPort and keep its files on disk.</span></li>
+        <li><span class="n">03</span><span class="t">See what is happening</span><span class="d">Compare account allowances in Overview. Open Cloud models or Local models to check reply speeds and adjust when Codex compacts a chat.</span></li>
       </ul>
     </section>
 
@@ -171,13 +171,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
         <li><div><span class="t">Finish sign-in</span><p class="d">Complete sign-in in your browser. Repeat for each subscription you use.</p></div></li>
         <li><div><span class="t">Choose your subscription</span><p class="d">Choose Switch in Overview. Your next turn uses that account unless the chat has an override.</p></div></li>
       </ol>
-      <p class="note">The selected account must support the model. Live cross-account acceptance of account-scoped reasoning and uploaded files remains unverified. <a href="https://github.com/ZURAVFX/AgentPort/releases/tag/v4.0.2">Read the release notes and compatibility details.</a></p>
+      <p class="note">The selected account must support the model. Live cross-account acceptance of account-scoped reasoning and uploaded files remains unverified. <a href="https://github.com/ZURAVFX/AgentPort/releases/tag/v4.0.3">Read the release notes and compatibility details.</a></p>
     </section>
     <section class="band" id="install">
       <h2>Install AgentPort.</h2>
       <p class="lede">Choose the Windows installer or Apple Silicon Mac preview. The Mac preview supports Codex and API providers, including OpenCode, with no Homebrew setup required.</p>
       <p class="note"><strong>Already using AgentPort?</strong> Open Settings → Updates &amp; repair and choose Check for updates. If you use 3.1.24 or earlier, download the installer below. Those builds do not have the desktop updater.</p>
       <p class="note"><strong>Saved account sign-in.</strong> For an interrupted sign-in, open Settings → Routing &amp; integrations. Choose Forget to clear the inactive entry, then sign in again. If chats show HTTP 409, open Overview and switch to Codex app login and send a new message.</p>
+      <p class="note"><strong>Antigravity preview.</strong> The signed-in CLI receives conversation text and tool results and uses your subscription allowance. Refresh the model list to check availability and context limits.</p>
       <p class="note"><strong>Basalt on Windows.</strong> Open Local models → Add model → Basalt to set up Basalt on a supported RTX 40 or 50 series card with at least 16 GB of VRAM. The optional model download is about 48 GB. Allow 160 GiB free for the initial build.</p>
       <p class="note">Qwen4 Compact is the recommended Strata model on supported Windows NVIDIA PCs. Open Local models → Add model → Strata to review the download and start at 32K context. Flash Next is available in the same setup.</p>
       <ol class="steps" data-reveal>
@@ -186,9 +187,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
         <li><div><span class="t">Refresh Codex</span><p class="d">After adding or changing models, restart Codex so the model picker reloads.</p></div></li>
       </ol>
       <div class="actions">
-        <a class="btn btn--primary" href="https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.2/agentport-4.0.2-windows-x64.exe">Download Windows installer</a>
+        <a class="btn btn--primary" href="https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.3/agentport-4.0.3-windows-x64.exe">Download Windows installer</a>
         <a class="btn" href="https://github.com/ZURAVFX/AgentPort/issues/new/choose">Compatibility / bugs</a>
-        <a class="btn" href="https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.2/agentport-4.0.2-macos-arm64.dmg">Download Mac preview</a>
+        <a class="btn" href="https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.3/agentport-4.0.3-macos-arm64.dmg">Download Mac preview</a>
       </div>
       <div class="note">
         <b>Mac preview installation.</b>
