@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   package:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 30
     steps:
       - name: Fetch verified distribution components
@@ -96,6 +96,33 @@ jobs:
           set -euo pipefail
           app="$PWD/AgentPort.app"
           cd "$app/Contents/Resources/bundled/agentport"
+          npm install --prefix "$RUNNER_TEMP/codex-test" --ignore-scripts --no-audit --no-fund @openai/codex@0.179.0
+          cat > "$RUNNER_TEMP/chat.mjs" <<'JS'
+          import {spawn} from 'node:child_process'
+          import {createInterface} from 'node:readline'
+          import assert from 'node:assert/strict'
+          const child=spawn(process.env.RUNNER_TEMP+'/codex-test/node_modules/.bin/codex',['app-server'],{cwd:process.env.CODEX_HOME,stdio:['pipe','pipe','inherit']})
+          const timer=setTimeout(()=>{child.kill();process.exit(1)},30000)
+          const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]()
+          async function send(req){
+            child.stdin.write(JSON.stringify(req)+'\n')
+            if(!req.id)return
+            for(;;){
+              const line=await lines.next()
+              assert(!line.done)
+              const r=JSON.parse(line.value)
+              if(!r.method&&r.id===req.id)return r
+            }
+          }
+          try {
+            await send({id:1,method:'initialize',params:{clientInfo:{name:'fixture',version:'1.0.0'}}})
+            await send({method:'initialized',params:{}})
+            const result=await send({id:2,method:'thread/start',params:{ephemeral:true,cwd:process.env.CODEX_HOME}})
+            if(process.argv[2]==='before')assert.match(result.error?.message||'',/must contain at least one model/)
+            else assert.ok(result.result?.thread?.id,JSON.stringify(result.error))
+            console.log('Real Codex thread/start '+process.argv[2]+' passed')
+          }finally{clearTimeout(timer);child.stdin.end();child.kill()}
+          JS
           # A late preferences write can race removal of the temporary test home.
           # Run the same assertions in a scratch copy with bounded cleanup retries.
           python3 - <<'PY'
@@ -128,9 +155,16 @@ jobs:
             const original='model_catalog_json = '+JSON.stringify(broken)+'\n'+retained
             writeFileSync(broken,'{"models":[]}',{mode:0o600})
             writeFileSync(cfg,original,{mode:0o600})
+            const chat = stage => {
+              const r = spawnSync(process.execPath,[path.join(process.env.RUNNER_TEMP,'chat.mjs'),stage],{env:{...process.env,HOME:home,CODEX_HOME:environment.CODEX_HOME},encoding:'utf8',timeout:45000})
+              assert.equal(r.status,0,r.stderr)
+              console.log(r.stdout)
+            }
+            chat('before')
           """
           check = """
               assert.equal(readFileSync(cfg,'utf8'),retained)
+              chat('after')
               const backups=(await import('node:fs')).readdirSync(environment.CODEX_HOME).filter(x=>x.startsWith('config.toml.before-agentport-catalog-'))
               assert.equal(backups.length,1)
               assert.equal(readFileSync(path.join(environment.CODEX_HOME,backups[0]),'utf8'),original)
