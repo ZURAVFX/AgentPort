@@ -20,8 +20,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(uname -m)" = arm64
-          gh api repos/ZURAVFX/AgentPort/releases/assets/916736635 -H 'Accept: application/octet-stream' > patch.zip
-          echo '156a4add9ff9682e7360506011bae5b1058a3894753387158dafc36144ae3b09  patch.zip' | shasum -a 256 -c -
+          gh api repos/ZURAVFX/AgentPort/releases/assets/916815833 -H 'Accept: application/octet-stream' > patch.zip
+          echo '16f6aa0be7f9280aed1763c97fd1edd274ead304cbf6d3ce37dc3c37f70b3cc4  patch.zip' | shasum -a 256 -c -
           curl --retry 3 -fLsS https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.3/agentport-4.0.3-macos-arm64.zip -o base.zip
           echo 'e8b2916968e836d15fd0b344630e33a1bf0181a2c284483e93df8fd1b2b84d7a  base.zip' | shasum -a 256 -c -
       - name: Assemble and sign Apple silicon app
@@ -202,5 +202,3 @@ jobs:
           name: verified-mac-405-${{ matrix.os }}
           path: out/
           compression-level: 0
-
-
