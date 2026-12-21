@@ -1,0 +1,167 @@
+name: AgentPort 4.0.5 Apple silicon package verification
+on:
+  push:
+    branches: [build/agentport-4.0.5-mac]
+    paths: [.github/workflows/mac405.yml]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - name: Fetch verified distribution components
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          gh api repos/ZURAVFX/AgentPort/releases/assets/916715090 -H 'Accept: application/octet-stream' > patch.zip
+          echo 'b34c0285a0a00bbe2114ee2422391ef3f3b11e510847680bac8d77cf55ead545  patch.zip' | shasum -a 256 -c -
+          curl --retry 3 -fLsS https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.3/agentport-4.0.3-macos-arm64.zip -o base.zip
+          echo 'e8b2916968e836d15fd0b344630e33a1bf0181a2c284483e93df8fd1b2b84d7a  base.zip' | shasum -a 256 -c -
+      - name: Assemble and sign Apple silicon app
+        run: |
+          set -euo pipefail
+          ditto -x -k base.zip .
+          codesign --verify --deep --strict AgentPort.app
+          cat > "$RUNNER_TEMP/probe.mjs" <<'JS'
+          import fs from 'node:fs'
+          import path from 'node:path'
+          import assert from 'node:assert/strict'
+          import {pathToFileURL} from 'node:url'
+          const load=f=>import(pathToFileURL(path.join(process.resourcesPath,f)))
+          const runner=await load('app.asar/electron/command-runner.mjs')
+          const root=runner.discoverSourceRoot()
+          assert.equal(root,path.join(process.env.XDG_DATA_HOME,'agentport'))
+          const contract=path.join(root,'apps/control-center/package.json')
+          const sentinel=path.join(root,'preserve.txt')
+          const mode=f=>(fs.statSync(f).mode & 0o777).toString(8)
+          console.log('Installed modes',mode(contract),mode(path.join(root,'src/control.mjs')))
+          if(process.argv[2]==='before'){
+            fs.writeFileSync(sentinel,'keep')
+            try {runner.assertMutationCompatibility(root);console.log('Previous install passed on this file system')}
+            catch(e){console.log('Previous install failed:',e.message)}
+            fs.chmodSync(contract,0o666)
+            assert.throws(()=>runner.assertMutationCompatibility(root),/control protocol/)
+            console.log('Reproduced the protocol error with the published 0666 manifest mode')
+          }else{
+            assert.equal(fs.readFileSync(sentinel,'utf8'),'keep')
+            assert.equal(runner.assertMutationCompatibility(root).installed.version,'4.0.5')
+            fs.chmodSync(contract,0o666)
+            assert.throws(()=>runner.assertMutationCompatibility(root),/unsafe permissions/)
+            assert.equal(runner.assertMutationCompatibility().installed.version,'4.0.5')
+            fs.writeFileSync(contract,JSON.stringify({version:'3.1.55',controlProtocol:1}))
+            assert.throws(()=>runner.assertMutationCompatibility(root),/same build/)
+            assert.equal(runner.assertMutationCompatibility().installed.version,'4.0.5')
+            assert.equal(fs.readFileSync(sentinel,'utf8'),'keep')
+            console.log('Managed upgrade, unsafe permission repair, stale nested version repair and data preservation passed')
+            const pool=await load('bundled/agentport/src/chatgpt-account-pool.mjs')
+            const account=pool.createChatGPTSubscriptionAccount({label:'Fixture'})
+            const saved=pool.readChatGPTAccountPoolState()
+            saved.accounts[account.id].identity={accountId:'fixture'}
+            pool.writeChatGPTAccountPoolState(saved)
+            const run=arg=>runner.runControlJson(['chatgpt-session-routing','default',arg])
+            assert.equal((await run(account.id)).defaultAccountId,account.id)
+            assert.equal((await runner.runControlJson(['chatgpt-session-routing','status'])).defaultAccountId,account.id)
+            assert.equal((await run('native')).defaultAccountId??null,null)
+            console.log('Real packaged routing command persisted a fixture selection and switched back to native')
+          }
+          JS
+          cat > "$RUNNER_TEMP/probe.sh" <<'SH'
+          set -eu
+          export HOME="$RUNNER_TEMP/fixture-home" ELECTRON_RUN_AS_NODE=1
+          export XDG_DATA_HOME="$HOME/data" CODEX_HOME="$HOME/.codex" AGENTPORT_RUNTIME_HOME="$HOME/runtimes" AGENTPORT_STATE_DIR="$HOME/.codex/agentport"
+          mkdir -p "$HOME"
+          "$1/Contents/MacOS/AgentPort" "$RUNNER_TEMP/probe.mjs" "$2"
+          SH
+          bash "$RUNNER_TEMP/probe.sh" "$PWD/AgentPort.app" before
+          unzip -oq patch.zip -d AgentPort.app/Contents/Resources
+          find AgentPort.app/Contents/Resources/bundled/agentport AgentPort.app/Contents/Resources/router-src -type f -exec chmod go-w {} +
+          chmod 644 AgentPort.app/Contents/Resources/app.asar
+          cd AgentPort.app/Contents
+          for p in Info.plist Frameworks/AgentPort*app/Contents/Info.plist; do
+            plutil -replace CFBundleShortVersionString -string 4.0.5 "$p"
+            plutil -replace CFBundleVersion -string 4.0.5 "$p"
+          done
+          /usr/libexec/PlistBuddy -c "Set :ElectronAsarIntegrity:Resources/app.asar:hash 73c63948243e5aee976b2ef12eb2a568101c2d8948f5f4df986f2ef4d3d8a73d" Info.plist
+          for helper in Frameworks/AgentPort*app; do
+            codesign --force --sign - --preserve-metadata=entitlements,flags "$helper"
+          done
+          cd ../..
+          codesign --force --sign - --preserve-metadata=entitlements,flags AgentPort.app
+          codesign --verify --deep --strict --verbose=2 AgentPort.app
+      - name: Test packaged runtime, switching, upgrades and login
+        run: |
+          set -euo pipefail
+          app="$PWD/AgentPort.app"
+          cd "$app/Contents/Resources/bundled/agentport"
+          # A late preferences write can race removal of the temporary test home.
+          # Run the same assertions in a scratch copy with bounded cleanup retries.
+          python3 - <<'PY'
+          import os, pathlib
+          src = pathlib.Path('scripts/smoke-packaged-macos.mjs').read_text()
+          old = 'rmSync(base, { recursive: true, force: true });'
+          assert src.count(old) == 1
+          dst = pathlib.Path(os.environ['RUNNER_TEMP']) / 'mac-smoke.mjs'
+          # Re-scan the tree on each retry. Retrying just rmdir misses newly written files.
+          cleanup = """
+            const { readdirSync } = await import("node:fs");
+            for (let n=0;n<6;n++){
+              await new Promise(resolve=>setTimeout(resolve,1500));
+              try {
+                rmSync(base, {recursive:true,force:true});
+                await new Promise(resolve=>setTimeout(resolve,1500));
+                if(!existsSync(base))break;
+              } catch(e) {
+                if(e.code!=="ENOTEMPTY")throw e;
+              }
+              if(existsSync(base))console.log("Test home pending cleanup",readdirSync(base,{recursive:true}).slice(0,12));
+            }
+            assert.ok(!existsSync(base),"Temporary home still present after desktop exit");
+          """
+          setup = r"""
+            mkdirSync(environment.AGENTPORT_STATE_DIR,{ recursive:true,mode:0o700 })
+            const broken=path.join(environment.AGENTPORT_STATE_DIR,"merged-models.json")
+            const cfg=path.join(environment.CODEX_HOME,"config.toml")
+            const retained='model = "test-model"\n[profiles.work]\nmodel = "keep"\n'
+            const original='model_catalog_json = '+JSON.stringify(broken)+'\n'+retained
+            writeFileSync(broken,'{"models":[]}',{mode:0o600})
+            writeFileSync(cfg,original,{mode:0o600})
+          """
+          check = """
+              assert.equal(readFileSync(cfg,'utf8'),retained)
+              const backups=(await import('node:fs')).readdirSync(environment.CODEX_HOME).filter(x=>x.startsWith('config.toml.before-agentport-catalog-'))
+              assert.equal(backups.length,1)
+              assert.equal(readFileSync(path.join(environment.CODEX_HOME,backups[0]),'utf8'),original)
+              console.log("Packaged startup repaired empty Codex catalogue before showing the window and preserved other settings.")
+          """
+          src=src.replace('    const desktop = spawn(binary,',setup+'    const desktop = spawn(binary,').replace('      const quit = spawnSync(binary,',check+'      const quit = spawnSync(binary,')
+          assert 'const broken=' in src and 'const backups=' in src
+          dst.write_text(src.replace(old,cleanup))
+          PY
+          node "$RUNNER_TEMP/mac-smoke.mjs" "$app"
+          codesign --verify --deep --strict "$app"
+          node scripts/smoke-packaged-desktop-login.mjs "$app"
+      - name: Create and validate DMG and ZIP
+        run: |
+          set -euo pipefail
+          mkdir out disk
+          mv AgentPort.app disk/
+          ln -s /Applications disk/Applications
+          ditto -c -k --sequesterRsrc --keepParent disk/AgentPort.app out/agentport-4.0.5-macos-arm64.zip
+          hdiutil create -volname 'AgentPort 4.0.5' -srcfolder disk -format UDZO -o out/agentport-4.0.5-macos-arm64.dmg
+          hdiutil verify out/*.dmg
+          mkdir mounted
+          hdiutil attach out/*.dmg -readonly -nobrowse -mountpoint "$PWD/mounted"
+          ditto mounted/AgentPort.app "$RUNNER_TEMP/AgentPort.app"
+          hdiutil detach "$PWD/mounted"
+          codesign --verify --deep --strict "$RUNNER_TEMP/AgentPort.app"
+          bash "$RUNNER_TEMP/probe.sh" "$RUNNER_TEMP/AgentPort.app" after
+          cd out && shasum -a 256 *.dmg *.zip > SHA256SUMS-macos-arm64.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-mac-405
+          path: out/
+          compression-level: 0
+
