@@ -1,0 +1,49 @@
+name: Stage AgentPort Apple silicon installers
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Target version without v
+        required: true
+        type: string
+      asset_id:
+        description: Compiled components ZIP release asset ID
+        required: true
+        type: string
+      patch_sha:
+        description: SHA256 of the components ZIP
+        required: true
+        type: string
+      asar_sha:
+        description: Electron ASAR header SHA256
+        required: true
+        type: string
+      draft_id:
+        description: Existing unpublished release ID for this version
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: mac-draft-${{ inputs.draft_id }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    uses: ./.github/workflows/mac-package.yml
+    with:
+      runner: macos-26
+      version: ${{ inputs.version }}
+      asset_id: ${{ inputs.asset_id }}
+      patch_sha: ${{ inputs.patch_sha }}
+      asar_sha: ${{ inputs.asar_sha }}
+      draft_id: ${{ inputs.draft_id }}
+  stage:
+    needs: verify
+    uses: ./.github/workflows/mac-package.yml
+    with:
+      runner: macos-15
+      version: ${{ inputs.version }}
+      asset_id: ${{ inputs.asset_id }}
+      patch_sha: ${{ inputs.patch_sha }}
+      asar_sha: ${{ inputs.asar_sha }}
+      draft_id: ${{ inputs.draft_id }}
