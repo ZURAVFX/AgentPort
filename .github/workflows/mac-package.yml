@@ -31,6 +31,7 @@ jobs:
           [[ "$PATCH_SHA" =~ ^[a-f0-9]{64}$ && "$ASAR_SHA" =~ ^[a-f0-9]{64}$ ]]
           gh api "repos/$GITHUB_REPOSITORY/releases/$DRAFT_ID" | jq -e --arg tag "v$VERSION" '.draft and (.tag_name == $tag or .tag_name == ($tag + "-mac-ci-test"))'
           test "$(uname -m)" = arm64
+          test "$(sw_vers -productVersion | cut -d. -f1)" = 26
           gh api repos/ZURAVFX/AgentPort/releases/assets/"$ASSET_ID" -H 'Accept: application/octet-stream' > patch.zip
           echo "$PATCH_SHA  patch.zip" | shasum -a 256 -c -
           curl --retry 3 -fLsS https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.3/agentport-4.0.3-macos-arm64.zip -o base.zip

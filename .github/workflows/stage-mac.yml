@@ -31,16 +31,7 @@ jobs:
   verify:
     uses: ./.github/workflows/mac-package.yml
     with:
-      runner: macos-26
-      version: ${{ inputs.version }}
-      asset_id: ${{ inputs.asset_id }}
-      patch_sha: ${{ inputs.patch_sha }}
-      asar_sha: ${{ inputs.asar_sha }}
-      draft_id: ${{ inputs.draft_id }}
-  stage:
-    uses: ./.github/workflows/mac-package.yml
-    with:
-      runner: macos-15
+      runner: macos-latest
       version: ${{ inputs.version }}
       asset_id: ${{ inputs.asset_id }}
       patch_sha: ${{ inputs.patch_sha }}
