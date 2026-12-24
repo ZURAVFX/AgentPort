@@ -6,11 +6,11 @@ Manage several Codex accounts, connect selected API providers and run supported 
 
 ## Download AgentPort
 
-**[Windows x64 installer 4.0.7](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.7/agentport-4.0.7-windows-x64.exe)**
+**[Windows x64 installer 4.0.8](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.8/agentport-4.0.8-windows-x64.exe)**
 
-**[Apple Silicon Mac preview 4.0.7](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.7/agentport-4.0.7-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.7/agentport-4.0.7-macos-arm64.zip)
+**[Apple Silicon Mac preview 4.0.8](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.8/agentport-4.0.8-macos-arm64.dmg)** · [Mac ZIP alternative](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.8/agentport-4.0.8-macos-arm64.zip)
 
-[Release notes](release-notes/v4.0.7.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.7/agentport-4.0.7-SHA256SUMS.txt)
+[Release notes](release-notes/v4.0.8.md) · [SHA-256 checksums](https://github.com/ZURAVFX/AgentPort/releases/download/v4.0.8/agentport-4.0.8-SHA256SUMS.txt)
 
 **If Codex cannot start on Mac**, quit both apps, replace AgentPort in Applications and open AgentPort first. Wait for its window before reopening Codex.
 
